@@ -1,0 +1,87 @@
+boards:
+  - owner: mike-bronner
+    ownerType: organization
+    project: 1
+    repos:
+      - mike-bronner/claude-workbench
+      - mike-bronner/clean-code
+      - mike-bronner/laravel-appleseed
+      - mike-bronner/laravel-governor
+      - mike-bronner/laravel-model-caching
+      - mike-bronner/oldpvd.com
+      - mike-bronner/ranch-management
+      - mike-bronner/workbench-bujo
+      - mike-bronner/workbench-core
+      - mike-bronner/workbench-dev-team
+      - mike-bronner/zed-laravel
+    statuses:
+      triage: Inbox
+      backlog: Backlog
+      ready: Ready
+      development: In Progress
+      review: In Review
+      approved: Approved
+      escalated: Escalated
+      done: Done
+identities:
+  lestrade-app:
+    mode: app
+    appId: 3296623
+    privateKey:
+      keychain:
+        service: workbench-board
+        account: lestrade-app
+      env: LESTRADE_APP_KEY
+  watson-app:
+    mode: app
+    appId: 4012397
+    privateKey:
+      keychain:
+        service: workbench-board
+        account: watson-app
+      env: WATSON_APP_KEY
+  holmes-app:
+    mode: app
+    appId: 4012378
+    privateKey:
+      keychain:
+        service: workbench-board
+        account: holmes-app
+      env: HOLMES_APP_KEY
+roles:
+  lestrade:
+    kind: triage
+    identity: lestrade-app
+    transitions:
+      - from: triage
+        to: backlog
+      - from: triage
+        to: escalated
+  watson:
+    kind: build
+    identity: watson-app
+    lane:
+      - ready
+      - development
+    transitions:
+      - from: ready
+        to: development
+      - from: development
+        to: review
+      - from: approved
+        to: review
+  holmes:
+    kind: review
+    identity: holmes-app
+    transitions:
+      - from: review
+        to: approved
+      - from: review
+        to: development
+      - from: review
+        to: escalated
+claims:
+  byField: Claimed by
+  atField: Claimed at
+  staleAfterMinutes: 240
+flare: {}
