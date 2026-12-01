@@ -1,0 +1,95 @@
+boards:
+  - owner: mike-bronner
+    ownerType: organization
+    project: 1
+    repos:
+      - mike-bronner/claude-workbench
+      - mike-bronner/clean-code
+      - mike-bronner/laravel-appleseed
+      - mike-bronner/laravel-governor
+      - mike-bronner/laravel-model-caching
+      - mike-bronner/oldpvd.com
+      - mike-bronner/ranch-management
+      - mike-bronner/workbench-bujo
+      - mike-bronner/workbench-core
+      - mike-bronner/workbench-dev-team
+      - mike-bronner/zed-laravel
+    statuses:
+      triage: Inbox
+      backlog: Backlog
+      ready: Ready
+      development: In Progress
+      review: In Review
+      approved: Approved
+      escalated: Escalated
+      done: Done
+    fields:
+      priority: Priority
+      business_value: Business Value
+      time_criticality: Time Sensitive
+      risk_reduction: Risk Reduction
+      job_size: Size
+identities:
+  build-app:
+    mode: app
+    appId: 6012317
+    privateKey:
+      keychain:
+        service: workbench-board
+        account: build-app
+      env: BUILD_APP_KEY
+  review-app:
+    mode: app
+    appId: 6012265
+    privateKey:
+      keychain:
+        service: workbench-board
+        account: review-app
+      env: REVIEW_APP_KEY
+roles:
+  lestrade:
+    kind: triage
+    identity: build-app
+    transitions:
+      - from: triage
+        to: backlog
+      - from: triage
+        to: escalated
+  watson:
+    kind: build
+    identity: build-app
+    lane:
+      - ready
+      - development
+    transitions:
+      - from: ready
+        to: development
+      - from: development
+        to: review
+      - from: approved
+        to: review
+      - from: ready
+        to: escalated
+      - from: development
+        to: escalated
+      - from: review
+        to: escalated
+      - from: approved
+        to: escalated
+      - from: development
+        to: triage
+  holmes:
+    kind: review
+    identity: review-app
+    transitions:
+      - from: review
+        to: approved
+      - from: review
+        to: development
+      - from: review
+        to: escalated
+claims:
+  byField: Claimed by
+  atField: Claimed at
+  staleAfterMinutes: 240
+flare: {}
