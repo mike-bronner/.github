@@ -1,0 +1,26 @@
+name: Board chores
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: board-chores
+  cancel-in-progress: false
+
+jobs:
+  chores:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: mike-bronner/workbench-board@3170d1c2370aec425ac11fecceda52dbbd94d4cb
+        with:
+          owner: mike-bronner
+          flare-token: ${{ secrets.FLARE_TOKEN }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BUILD_APP_KEY: ${{ secrets.BUILD_APP_KEY }}
