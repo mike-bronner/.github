@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: mike-bronner/workbench-board@5141df8d01ddb06c06c3936be8b473748ace1b7e
+      - uses: mike-bronner/workbench-board@1658cb3ba6c35b3d69d0dc9d81fdcba7021d4d76
         with:
           owner: mike-bronner
           flare-token: ${{ secrets.FLARE_TOKEN }}
