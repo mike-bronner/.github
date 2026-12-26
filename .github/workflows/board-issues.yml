@@ -1,0 +1,30 @@
+name: Board issues
+
+on:
+  workflow_call:
+    secrets:
+      BUILD_APP_KEY:
+        required: true
+
+permissions: {}
+
+jobs:
+  board:
+    if: >-
+      github.event.sender.type != 'Bot' && (
+        github.event_name == 'workflow_dispatch' ||
+        contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: board-issues
+      cancel-in-progress: false
+    steps:
+      - uses: mike-bronner/workbench-board@5141df8d01ddb06c06c3936be8b473748ace1b7e
+        with:
+          owner: mike-bronner
+          chores: board
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BUILD_APP_KEY: ${{ secrets.BUILD_APP_KEY }}
