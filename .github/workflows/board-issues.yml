@@ -1,0 +1,27 @@
+name: Board issues
+
+on:
+  workflow_call:
+    secrets:
+      BUILD_APP_KEY:
+        required: true
+
+permissions: {}
+
+jobs:
+  board:
+    if: github.event.sender.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: board-issues
+      cancel-in-progress: false
+    steps:
+      - uses: mike-bronner/workbench-board@3bcdb22f2f77765978c647b13e9b86c6006765b8
+        with:
+          owner: mike-bronner
+          chores: board
+          repository: ${{ github.repository }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BUILD_APP_KEY: ${{ secrets.BUILD_APP_KEY }}
